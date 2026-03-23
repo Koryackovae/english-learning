@@ -3,6 +3,16 @@
 {% block title %}Статистика{% endblock %}
 
 {% block content %}
-<h1>Статистика</h1>
-<p>Страница в разработке.</p>
+<h1>Статистика словаря</h1>
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">Общая информация</h5>
+        <p class="card-text">Всего слов: {{ terms_all }}</p>
+        <p class="card-text">Слов из базы: {{ terms_own }}</p>
+        <p class="card-text">Добавлено пользователями: {{ terms_added }}</p>
+        <p class="card-text">Средняя длина определения (в словах): {{ words_avg }}</p>
+        <p class="card-text">Максимальная длина определения: {{ words_max }}</p>
+        <p class="card-text">Минимальная длина определения: {{ words_min }}</p>
+    </div>
+</div>
 {% endblock %}

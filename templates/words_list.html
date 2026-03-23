@@ -3,6 +3,31 @@
 {% block title %}Список слов{% endblock %}
 
 {% block content %}
-<h1>Список слов</h1>
-<p>Страница в разработке.</p>
+<h1>Словарь английских слов</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Слово</th>
+            <th>Перевод</th>
+            <th>Определение (на английском)</th>
+            <th>Источник</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for word in words %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ word.word }}</strong></td>
+            <td>{{ word.translation }}</td>
+            <td>{{ word.definition }}</td>
+            <td>{{ word.added_by }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Слова пока не добавлены.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}

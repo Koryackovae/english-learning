@@ -3,6 +3,22 @@
 {% block title %}Добавить слово{% endblock %}
 
 {% block content %}
-<h1>Добавить слово</h1>
-<p>Страница в разработке.</p>
+<h1>Добавить новое слово</h1>
+<form method="post" action="{% url 'send_word' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="new_word" class="form-label">Слово (на английском)</label>
+        <input type="text" class="form-control" id="new_word" name="new_word" required>
+    </div>
+    <div class="mb-3">
+        <label for="translation" class="form-label">Перевод</label>
+        <input type="text" class="form-control" id="translation" name="translation" required>
+    </div>
+    <div class="mb-3">
+        <label for="definition" class="form-label">Определение (на английском)</label>
+        <textarea class="form-control" id="definition" name="definition" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Добавить</button>
+    <a href="{% url 'words_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
 {% endblock %}
