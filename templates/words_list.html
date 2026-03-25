@@ -3,29 +3,27 @@
 {% block title %}Список слов{% endblock %}
 
 {% block content %}
-<h1>Словарь английских слов</h1>
+<h1>Список слов</h1>
 <table class="table table-striped">
     <thead>
         <tr>
             <th>#</th>
             <th>Слово</th>
             <th>Перевод</th>
-            <th>Определение (на английском)</th>
-            <th>Источник</th>
+            <th>Определение</th>
+            <th>Действия</th>
         </tr>
     </thead>
     <tbody>
         {% for word in words %}
         <tr>
             <td>{{ forloop.counter }}</td>
-            <td><strong>{{ word.word }}</strong></td>
-            <td>{{ word.translation }}</td>
-            <td>{{ word.definition }}</td>
-            <td>{{ word.added_by }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="5">Слова пока не добавлены.</td>
+            <td>{{ word.1 }}</td>
+            <td>{{ word.2 }}</td>
+            <td>{{ word.3 }}</td>
+            <td>
+                <a href="{% url 'edit_word' word=word.1 %}" class="btn btn-sm btn-warning">Редактировать</a>
+            </td>
         </tr>
         {% endfor %}
     </tbody>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}404 - Слово не найдено{% endblock %}
+
+{% block content %}
+<h1>404 - Слово не найдено</h1>
+<p>Запрошенное слово отсутствует в словаре.</p>
+<a href="{% url 'words_list' %}" class="btn btn-primary">Вернуться к списку</a>
+{% endblock %}
