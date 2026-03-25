@@ -46,8 +46,48 @@ def send_word(request):
         return redirect('add_word')
 
 def quiz(request):
-    return render(request, 'quiz.html')
+    if request.method == 'POST':
+        # Обработка ответа
+        selected_translation = request.POST.get('translation')
+        correct_word = request.POST.get('correct_word')
+        correct_translation = request.POST.get('correct_translation')
+        is_correct = (selected_translation == correct_translation)
+        # Сохраняем счёт в сессии
+        score = request.session.get('quiz_score', 0)
+        if is_correct:
+            score += 1
+        request.session['quiz_score'] = score
+        request.session['total_questions'] = request.session.get('total_questions', 0) + 1
+        # Получаем следующий вопрос
+        word, options = words_work.get_random_word_with_options()
+        if word is None:
+            # Недостаточно слов для теста
+            return render(request, 'quiz.html', {'error': 'Добавьте больше слов для теста (минимум 4)'})
+        context = {
+            'word': word,
+            'options': options,
+            'result': {
+                'is_correct': is_correct,
+                'correct_translation': correct_translation,
+                'score': score,
+                'total': request.session['total_questions']
+            }
+        }
+        return render(request, 'quiz.html', context)
+    else:
+        # GET: начать новый тест
+        request.session['quiz_score'] = 0
+        request.session['total_questions'] = 0
+        word, options = words_work.get_random_word_with_options()
+        if word is None:
+            return render(request, 'quiz.html', {'error': 'Добавьте больше слов для теста (минимум 4)'})
+        context = {
+            'word': word,
+            'options': options,
+            'result': None
+        }
+        return render(request, 'quiz.html', context)
 
 def stats(request):
-    stats_data = words_work.get_stats()
+    stats_data = words_work.get_words_stats()
     return render(request, 'stats.html', stats_data)
