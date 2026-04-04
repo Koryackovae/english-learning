@@ -6,7 +6,11 @@
 <h1>Тест на перевод</h1>
 
 {% if error %}
-    <div class="alert alert-danger">{{ error }}</div>
+    <div class="alert {% if result.is_correct %}alert-success{% else %}alert-danger{% endif %}">
+    <i class="{% if result.is_correct %}fas fa-smile-wink{% else %}fas fa-frown{% endif %} me-2"></i>
+    {% if result.is_correct %}Правильно!{% else %}Неправильно. Правильный перевод: <strong>{{ result.correct_translation }}</strong>{% endif %}
+    <br><i class="fas fa-chart-simple me-1"></i>Счёт: {{ result.score }} из {{ result.total }}
+</div>
     <a href="{% url 'add_word' %}" class="btn btn-primary">Добавить слова</a>
 {% else %}
     {% if result %}

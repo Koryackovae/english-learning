@@ -1,0 +1,75 @@
+/* Основные цвета и фон */
+body {
+    background: #f4f7fc;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Карточки */
+.card {
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.card-title {
+    color: #0d6efd;
+    font-weight: bold;
+}
+.card-text small {
+    color: #6c757d;
+}
+
+/* Кнопки */
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 2rem;
+    padding: 0.4rem 1.2rem;
+    transition: all 0.2s;
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.02);
+}
+.btn-warning {
+    border-radius: 2rem;
+}
+.btn-secondary {
+    border-radius: 2rem;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border-radius: 0.75rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+}
+
+/* Заголовки */
+h1 {
+    color: #0a58ca;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    border-left: 5px solid #0d6efd;
+    padding-left: 1rem;
+}
+
+/* Таблицы (если останутся) – но мы заменим карточками */
+.table {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.table thead {
+    background-color: #0d6efd;
+    color: white;
+}

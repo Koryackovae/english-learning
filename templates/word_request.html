@@ -3,16 +3,10 @@
 {% block title %}Результат добавления{% endblock %}
 
 {% block content %}
-<h1>Результат добавления слова</h1>
-{% if success %}
-    <div class="alert alert-success" role="alert">
-        {{ comment }}
-    </div>
-{% else %}
-    <div class="alert alert-danger" role="alert">
-        Ошибка: {{ comment }}
-    </div>
-{% endif %}
-<a href="{% url 'add_word' %}" class="btn btn-primary">Добавить ещё</a>
-<a href="{% url 'words_list' %}" class="btn btn-secondary">К списку слов</a>
+<div class="alert {% if success %}alert-success{% else %}alert-danger{% endif %}">
+    <i class="{% if success %}fas fa-check-circle{% else %}fas fa-times-circle{% endif %} me-2"></i>
+    {{ comment }}
+</div>
+<a href="{% url 'add_word' %}" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i>Добавить ещё</a>
+<a href="{% url 'words_list' %}" class="btn btn-primary"><i class="fas fa-list me-1"></i>К списку слов</a>
 {% endblock %}
