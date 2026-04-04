@@ -1,8 +1,12 @@
-word;translation;definition;added_by
+word;translation;definition;source
 apple;яблоко;A sweet fruit that grows on trees;db
-cat;кот;A small domesticated carnivorous mammal;db
-dog;собака;A domesticated carnivorous mammal that typically has a long snout;db
-happy;счастливый;Feeling or showing pleasure or contentment;db
-house;дом;A building for human habitation;db
-journey;путешествие;An act of traveling from one place to another, often long distance.;user
-library;библиотека;A place where books, magazines, and other materials are kept for reading or borrowing.;user
+beautiful;красивый;Pleasing the senses or mind aesthetically.;user
+car;машина;A vehicle with four wheels;db
+computer;компьютер;An electronic device for storing and processing data.;user
+house;дом;A building for living;db
+interesting;интересный;"Arousing curiosity or interest; fascinating.";user
+journey;путешествие;A long trip from one place to another;db
+knowledge;знание;Facts, information, and skills acquired through experience or education.;user
+library;библиотека;A place with many books;db
+quickly;быстро;"At a fast speed; rapidly.";user
+travel;путешествовать;To go from one place to another, especially over a long distance.;user
